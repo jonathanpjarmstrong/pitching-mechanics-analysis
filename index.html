@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitching Mechanics Breakdown: #10 RHP</title>
+    <meta property="og:title" content="Pitching Mechanics Breakdown: #10 RHP">
+    <meta property="og:description" content="Frame-by-frame biomechanical analysis with 3 actionable corrections and drill plan.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 32px;
+            border-bottom: 1px solid #2a2a4a;
+            text-align: center;
+        }
+        .header h1 { font-size: 28px; color: #fff; margin-bottom: 4px; }
+        .header p { color: #8888aa; font-size: 14px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+        /* Video Section */
+        .video-section {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        .video-section h2 { font-size: 20px; margin-bottom: 16px; color: #fff; }
+        .video-wrap {
+            max-width: 400px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2a2a4a;
+        }
+        .video-wrap iframe {
+            width: 100%;
+            aspect-ratio: 9/16;
+            display: block;
+        }
+
+        /* Analysis Section */
+        .analysis-section { margin-bottom: 48px; }
+        .analysis-section h2 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 24px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        .phase {
+            margin-bottom: 32px;
+            background: #12121a;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .phase h3 {
+            font-size: 16px;
+            color: #6366f1;
+            margin-bottom: 12px;
+        }
+        .phase h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 12px 0 6px;
+        }
+        .phase h4.good { color: #22c55e; }
+        .phase h4.bad { color: #ef4444; }
+        .phase ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .phase li {
+            padding: 4px 0 4px 16px;
+            position: relative;
+            font-size: 14px;
+            color: #c0c0d0;
+        }
+        .phase li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .phase .good + ul li::before { background: #22c55e; }
+        .phase .bad + ul li::before { background: #ef4444; }
+
+        /* Fixes Section */
+        .fix-section {
+            margin-bottom: 40px;
+            background: #12121a;
+            border: 1px solid #2a2a4a;
+            border-radius: 16px;
+            padding: 32px;
+        }
+        .fix-section h2 {
+            font-size: 20px;
+            color: #6366f1;
+            margin-bottom: 4px;
+        }
+        .fix-section .impact {
+            font-size: 13px;
+            color: #22c55e;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .comparison {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .comparison-panel {
+            flex: 1;
+            min-width: 280px;
+        }
+        .comparison-panel h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .comparison-panel.current h3 { color: #ef4444; }
+        .comparison-panel.ideal h3 { color: #22c55e; }
+        .diagram {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .comparison-panel.current .diagram { border: 2px solid #ef444440; }
+        .comparison-panel.ideal .diagram { border: 2px solid #22c55e40; }
+        .panel-desc {
+            font-size: 13px;
+            color: #a0a0c0;
+            line-height: 1.5;
+        }
+        .panel-desc strong { color: #fff; }
+        .cue-box {
+            background: #1a1a2e;
+            border: 1px solid #6366f1;
+            border-radius: 8px;
+            padding: 16px 20px;
+        }
+        .cue-box h4 {
+            font-size: 12px;
+            color: #6366f1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .cue-box .cue {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .cue-box p { font-size: 13px; color: #c0c0d0; }
+
+        /* Schedule */
+        .schedule { margin-top: 48px; }
+        .schedule h2 {
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: #12121a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th {
+            text-align: left;
+            padding: 12px 16px;
+            color: #8888aa;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #1a1a2e;
+        }
+        td:first-child { font-weight: 600; }
+        .intensity-low { color: #22c55e; }
+        .intensity-med { color: #fbbf24; }
+        .intensity-high { color: #ef4444; }
+
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: #4a4a6a;
+            font-size: 12px;
+            border-top: 1px solid #1a1a2e;
+            margin-top: 48px;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 16px; }
+            .comparison { flex-direction: column; }
+            .video-wrap { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Pitching Mechanics Breakdown</h1>
+        <p>#10 RHP | Fastball | Side View Analysis</p>
+    </div>
+
+    <div class="container">
+        <!-- Video -->
+        <div class="video-section">
+            <h2>Full Delivery Video</h2>
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/ULmUAYFDz7s" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </div>
+        </div>
+
+        <!-- Phase-by-Phase Analysis -->
+        <div class="analysis-section">
+            <h2>Phase-by-Phase Analysis</h2>
+
+            <div class="phase">
+                <h3>Phase 1: Lift & Early Momentum</h3>
+                <h4 class="good">Efficient Movements</h4>
+                <ul>
+                    <li>Athletic starting posture, knees flexed, weight centered</li>
+                    <li>Hands set consistently at chest height, compact and repeatable</li>
+                    <li>Eyes locked on target throughout the lift</li>
+                </ul>
+                <h4 class="bad">Energy Leaks</h4>
+                <ul>
+                    <li>Low leg lift (knee only reaches waist height, should be belt-to-chest)</li>
+                    <li>Static balance point with no forward drift, lifts "up then out" instead of simultaneously</li>
+                    <li>No hip lead, back hip should be pushing toward plate at peak lift</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>Phase 2: Stride & Load</h3>
+                <h4 class="good">Efficient Movements</h4>
+                <ul>
+                    <li>Full back turn visible (#10), indicating good hip rotation and load</li>
+                    <li>Clean hand break near midline of body</li>
+                </ul>
+                <h4 class="bad">Energy Leaks</h4>
+                <ul>
+                    <li>Short arm action: elbow leads up without full down-back-up circle, forcing violent late acceleration</li>
+                    <li>Late hand break relative to stride start, arm must rush to catch up</li>
+                    <li>Stride length appears ~60-65% of height (ideal: 80-85%)</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>Phase 3: Foot Plant & Kinetic Chain</h3>
+                <h4 class="good">Efficient Movements</h4>
+                <ul>
+                    <li>Good hip-shoulder separation (hips open, shoulders still closed)</li>
+                    <li>Arm achieves high-cocked position at foot plant</li>
+                    <li>Stride direction is reasonably inline</li>
+                </ul>
+                <h4 class="bad">Energy Leaks</h4>
+                <ul>
+                    <li>Front foot opens early (toes toward 3B side), bleeding rotational energy sideways</li>
+                    <li>Glove arm pulls/tucks toward body instead of stabilizing for chest to rotate into</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>Phase 4: Release Point</h3>
+                <h4 class="good">Efficient Movements</h4>
+                <ul>
+                    <li>Excellent trunk flexion, chest well over front knee</li>
+                    <li>Consistent high 3/4 arm slot</li>
+                    <li>Good forward momentum, not pulling off to the side</li>
+                </ul>
+                <h4 class="bad">Energy Leaks</h4>
+                <ul>
+                    <li>Soft/collapsing front leg at release (biggest velocity leak, ~3-5 mph lost)</li>
+                    <li>Release point could extend further out front</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>Phase 5: Deceleration & Follow-Through</h3>
+                <h4 class="good">Efficient Movements</h4>
+                <ul>
+                    <li>Natural arm deceleration path across body (protects rotator cuff)</li>
+                    <li>Full trunk flexion, whole-body commitment</li>
+                    <li>Back leg comes through cleanly</li>
+                </ul>
+                <h4 class="bad">Energy Leaks</h4>
+                <ul>
+                    <li>Significant lateral drift toward 1B (2-3 feet off center)</li>
+                    <li>Front leg collapses fully post-release, confirming energy absorption</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Fix 1: Front Leg -->
+        <div class="fix-section">
+            <h2>Fix #1: Firm Front Leg ("The Block")</h2>
+            <div class="impact">Estimated gain: +3 to 5 MPH</div>
+            <div class="comparison">
+                <div class="comparison-panel current">
+                    <h3>Current</h3>
+                    <div class="diagram">
+                        <svg width="240" height="260" viewBox="0 0 280 300">
+                            <line x1="20" y1="270" x2="260" y2="270" stroke="#3a3a5a" stroke-width="2"/>
+                            <line x1="200" y1="200" x2="210" y2="268" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="130" y1="180" x2="110" y2="225" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="110" y1="225" x2="100" y2="268" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="130" y1="180" x2="170" y2="120" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="170" cy="105" r="15" fill="none" stroke="#ef4444" stroke-width="3"/>
+                            <line x1="155" y1="135" x2="130" y2="110" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M 120 210 A 20 20 0 0 1 105 230" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                            <text x="85" y="215" fill="#fbbf24" font-size="12" font-weight="700">~140°</text>
+                            <path d="M 105 240 L 105 260" stroke="#fbbf24" stroke-width="2" marker-end="url(#ay)"/>
+                            <text x="55" y="255" fill="#fbbf24" font-size="11" font-weight="600">absorbed</text>
+                            <defs>
+                                <marker id="ay" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6" fill="#fbbf24"/></marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="panel-desc"><strong>Knee collapses (~140°).</strong> Acts as shock absorber. Energy goes into the ground.</div>
+                </div>
+                <div class="comparison-panel ideal">
+                    <h3>Ideal</h3>
+                    <div class="diagram">
+                        <svg width="240" height="260" viewBox="0 0 280 300">
+                            <line x1="20" y1="270" x2="260" y2="270" stroke="#3a3a5a" stroke-width="2"/>
+                            <line x1="170" y1="170" x2="210" y2="210" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="120" y1="165" x2="95" y2="268" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="120" y1="165" x2="145" y2="95" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="150" cy="82" r="15" fill="none" stroke="#22c55e" stroke-width="3"/>
+                            <line x1="135" y1="115" x2="105" y2="90" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="100" cy="88" r="4" fill="#22c55e"/>
+                            <text x="55" y="230" fill="#22c55e" font-size="12" font-weight="700">~170°</text>
+                            <path d="M 115 150 C 100 130, 90 120, 95 100" stroke="#22c55e" stroke-width="2" fill="none" marker-end="url(#ag)"/>
+                            <text x="40" y="125" fill="#22c55e" font-size="11" font-weight="600">→ rotation</text>
+                            <defs>
+                                <marker id="ag" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6" fill="#22c55e"/></marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="panel-desc"><strong>Leg braces to ~170°.</strong> Pole vault effect. All momentum converts to rotation and arm speed.</div>
+                </div>
+            </div>
+            <div class="cue-box">
+                <h4>Mental Cue</h4>
+                <p class="cue">"Land soft, lock hard."</p>
+                <p>Foot lands with slight bend, then immediately firms up as hips arrive. The leg straightens AS you release.</p>
+            </div>
+        </div>
+
+        <!-- Fix 2: Arm Path -->
+        <div class="fix-section">
+            <h2>Fix #2: Lengthen the Arm Path</h2>
+            <div class="impact">Estimated gain: +1 to 2 MPH, major injury risk reduction</div>
+            <div class="comparison">
+                <div class="comparison-panel current">
+                    <h3>Current</h3>
+                    <div class="diagram">
+                        <svg width="240" height="260" viewBox="0 0 280 300">
+                            <line x1="140" y1="250" x2="140" y2="150" stroke="#3a3a5a" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="140" cy="135" r="15" fill="none" stroke="#3a3a5a" stroke-width="2"/>
+                            <circle cx="155" cy="160" r="4" fill="#ef4444"/>
+                            <path d="M 155 160 L 170 145 L 175 120" stroke="#ef4444" stroke-width="4" stroke-linecap="round" fill="none"/>
+                            <path d="M 155 160 C 160 155, 168 148, 170 145 C 172 140, 174 130, 175 120" stroke="#ef444460" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <text x="185" y="145" fill="#fbbf24" font-size="11" font-weight="600">Short arc</text>
+                            <text x="185" y="160" fill="#fbbf24" font-size="10">Must rush</text>
+                            <circle cx="170" cy="145" r="10" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <text x="165" y="108" fill="#ef4444" font-size="10" font-weight="600">Elbow stress</text>
+                        </svg>
+                    </div>
+                    <div class="panel-desc"><strong>Short arm.</strong> Elbow leads up without going down-back first. Arm must accelerate violently to catch up. UCL stress spikes.</div>
+                </div>
+                <div class="comparison-panel ideal">
+                    <h3>Ideal</h3>
+                    <div class="diagram">
+                        <svg width="240" height="260" viewBox="0 0 280 300">
+                            <line x1="140" y1="250" x2="140" y2="150" stroke="#3a3a5a" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="140" cy="135" r="15" fill="none" stroke="#3a3a5a" stroke-width="2"/>
+                            <circle cx="155" cy="160" r="4" fill="#22c55e"/>
+                            <path d="M 155 160 C 160 190, 165 220, 170 235 C 175 245, 185 240, 190 225 C 195 210, 195 190, 190 170 C 185 150, 180 130, 175 115" stroke="#22c55e40" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <path d="M 155 160 L 175 145 L 175 115" stroke="#22c55e" stroke-width="4" stroke-linecap="round" fill="none"/>
+                            <line x1="155" y1="160" x2="165" y2="210" stroke="#22c55e" stroke-width="2" stroke-dasharray="4,4" opacity="0.6"/>
+                            <text x="115" y="218" fill="#22c55e" font-size="10" font-weight="600">1. DOWN</text>
+                            <text x="178" y="215" fill="#22c55e" font-size="10" font-weight="600">2. BACK</text>
+                            <text x="178" y="135" fill="#22c55e" font-size="10" font-weight="600">3. UP</text>
+                            <circle cx="168" cy="235" r="5" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+                            <text x="140" y="265" fill="#6366f1" font-size="10">thumb → thigh</text>
+                        </svg>
+                    </div>
+                    <div class="panel-desc"><strong>Full circle: down, back, up.</strong> Longer arc = gradual acceleration. Less stress, more whip. Thumb brushes back thigh on the way down.</div>
+                </div>
+            </div>
+            <div class="cue-box">
+                <h4>Mental Cue</h4>
+                <p class="cue">"Thumb to thigh, then reach for the sky."</p>
+                <p>After hands break, let the throwing hand swing down so thumb brushes past the back pocket. Then arm circles up behind and into high-cock. Should feel lazy and loose.</p>
+            </div>
+        </div>
+
+        <!-- Fix 3: Glove -->
+        <div class="fix-section">
+            <h2>Fix #3: Stabilize the Glove</h2>
+            <div class="impact">Estimated gain: +1 to 2 MPH, better command</div>
+            <div class="comparison">
+                <div class="comparison-panel current">
+                    <h3>Current</h3>
+                    <div class="diagram">
+                        <svg width="240" height="260" viewBox="0 0 280 300">
+                            <line x1="20" y1="260" x2="260" y2="260" stroke="#3a3a5a" stroke-width="2"/>
+                            <line x1="160" y1="260" x2="150" y2="200" stroke="#3a3a5a" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="150" y1="200" x2="130" y2="140" stroke="#3a3a5a" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="125" cy="125" r="12" fill="none" stroke="#3a3a5a" stroke-width="2"/>
+                            <line x1="140" y1="155" x2="155" y2="175" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="155" y1="175" x2="160" y2="195" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse cx="162" cy="200" rx="8" ry="6" fill="#ef4444" opacity="0.6"/>
+                            <path d="M 120 155 C 130 165, 140 175, 155 185" stroke="#fbbf24" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#ay2)"/>
+                            <text x="85" y="178" fill="#fbbf24" font-size="10" font-weight="600">pulls to hip</text>
+                            <defs><marker id="ay2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6" fill="#fbbf24"/></marker></defs>
+                        </svg>
+                    </div>
+                    <div class="panel-desc"><strong>Glove tucks to hip.</strong> Yanks front shoulder open early, shifts rotation axis, slows trunk speed.</div>
+                </div>
+                <div class="comparison-panel ideal">
+                    <h3>Ideal</h3>
+                    <div class="diagram">
+                        <svg width="240" height="260" viewBox="0 0 280 300">
+                            <line x1="20" y1="260" x2="260" y2="260" stroke="#3a3a5a" stroke-width="2"/>
+                            <line x1="160" y1="260" x2="150" y2="200" stroke="#3a3a5a" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="150" y1="200" x2="120" y2="135" stroke="#3a3a5a" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="115" cy="120" r="12" fill="none" stroke="#3a3a5a" stroke-width="2"/>
+                            <line x1="130" y1="150" x2="105" y2="140" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="105" y1="140" x2="85" y2="145" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse cx="80" cy="146" rx="8" ry="6" fill="#22c55e" opacity="0.6"/>
+                            <circle cx="80" cy="146" r="14" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <text x="50" y="175" fill="#22c55e" font-size="10" font-weight="600">pinned here</text>
+                            <path d="M 125 152 C 115 150, 100 148, 90 147" stroke="#6366f1" stroke-width="2" fill="none" marker-end="url(#ap)"/>
+                            <text x="85" y="130" fill="#6366f1" font-size="10" font-weight="600">chest → glove</text>
+                            <defs><marker id="ap" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6" fill="#6366f1"/></marker></defs>
+                        </svg>
+                    </div>
+                    <div class="panel-desc"><strong>Glove punches and holds.</strong> Fixed point in space. Chest rotates INTO the glove. Tight axis = max angular velocity.</div>
+                </div>
+            </div>
+            <div class="cue-box">
+                <h4>Mental Cue</h4>
+                <p class="cue">"Punch it. Pin it. Chest eats the glove."</p>
+                <p>Punch glove toward the catcher at hand break. Freeze it. Your chest slams into the back of the glove at release. If glove ends at your hip, it pulled.</p>
+            </div>
+        </div>
+
+        <!-- Weekly Schedule -->
+        <div class="schedule">
+            <h2>Weekly Drill Schedule</h2>
+            <table>
+                <thead>
+                    <tr><th>Day</th><th>Drill</th><th>Volume</th><th>Intensity</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Mon</td><td>Wall Lean Block Drill + Dry Reps</td><td>3x10 wall, 15 dry</td><td class="intensity-low">Low</td></tr>
+                    <tr><td>Tue</td><td>Thumb-to-Thigh Long Toss</td><td>20 throws @ 60-80ft</td><td class="intensity-med">50-60%</td></tr>
+                    <tr><td>Wed</td><td>Glove Punch & Hold (flat ground)</td><td>10 dry + 15 throws</td><td class="intensity-med">70%</td></tr>
+                    <tr><td>Thu</td><td>Combined: All 3 cues in bullpen</td><td>20-25 pitches</td><td class="intensity-high">80%</td></tr>
+                    <tr><td>Fri</td><td>Rest / Light catch only</td><td>-</td><td class="intensity-low">Recovery</td></tr>
+                    <tr><td>Sat</td><td>Game Day</td><td>Focus on ONE cue only</td><td class="intensity-high">100%</td></tr>
+                    <tr><td>Sun</td><td>Rest</td><td>-</td><td class="intensity-low">Off</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 12px; font-size: 13px; color: #8888aa;"><strong style="color: #fff;">Game day rule:</strong> Only focus on ONE cue. Pick whichever felt best in practice that week.</p>
+        </div>
+
+        <!-- Priority -->
+        <div style="margin-top: 40px; background: #12121a; border: 1px solid #6366f1; border-radius: 12px; padding: 24px;">
+            <h3 style="color: #6366f1; margin-bottom: 12px;">Priority Order</h3>
+            <ol style="padding-left: 20px; font-size: 14px; line-height: 2;">
+                <li><strong>Front leg brace</strong> (biggest velocity gain, +3-5 mph)</li>
+                <li><strong>Glove stabilization</strong> (easiest to ingrain, +1-2 mph + command)</li>
+                <li><strong>Arm path lengthening</strong> (takes longest, protects arm long-term)</li>
+            </ol>
+            <p style="margin-top: 12px; font-size: 13px; color: #a0a0c0;">This kid already has good natural hip-shoulder separation and trunk flexion, which are the hardest things to teach. These 3 fixes are all trainable and should show results within 3-4 weeks.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        Pitching Mechanics Analysis | Generated June 2026
+    </div>
+</body>
+</html>
